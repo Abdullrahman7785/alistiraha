@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-pitch-800;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 168, 67, 0.08), transparent);
+  }
+  :focus-visible {
+    outline: 2px solid #d4a843;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Tabular numeral scoreboard digits, used for scores and countdowns */
+  .scoreboard-digit {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .ticket-card {
+    @apply bg-pitch-900 border border-pitch-800 rounded-sm relative;
+  }
+
+  .ticket-card::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-pitch-950;
+  }
+
+  .ticket-card::after {
+    content: '';
+    @apply absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 rounded-full bg-pitch-950;
+  }
+
+  .stage-divider {
+    @apply flex items-center gap-3 text-gold-400 text-xs uppercase tracking-[0.2em] font-semibold;
+  }
+  .stage-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-pitch-800;
+  }
+
+  .btn-primary {
+    @apply bg-gold-500 text-pitch-950 font-semibold px-5 py-2.5 rounded-sm
+           hover:bg-gold-400 transition-colors disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply border border-pitch-800 text-chalk px-5 py-2.5 rounded-sm
+           hover:border-gold-500 transition-colors;
+  }
+
+  .input-score {
+    @apply scoreboard-digit text-4xl w-16 h-16 text-center bg-pitch-950 border border-pitch-800
+           rounded-sm text-chalk focus:border-gold-500 transition-colors;
+  }
+}
